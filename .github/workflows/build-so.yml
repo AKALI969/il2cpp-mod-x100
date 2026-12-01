@@ -1,0 +1,28 @@
+name: Build libmod.so (arm64-v8a)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r26d
+          add-to-path: true
+
+      - name: Build libmod.so
+        run: ndk-build NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=jni/Android.mk NDK_APPLICATION_MK=jni/Application.mk NDK_LIBS_OUT=out/libs NDK_OUT=out/obj
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: libmod-arm64-v8a
+          path: out/libs/arm64-v8a/libmod.so
