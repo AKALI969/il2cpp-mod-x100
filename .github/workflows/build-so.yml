@@ -30,7 +30,9 @@ jobs:
             -DBUILD_SHARED_LIBS=OFF
           cmake --build . -j$(nproc)
           mkdir -p ../jni/dobby/lib/arm64-v8a ../jni/dobby/include
-          cp libdobby.a ../jni/dobby/lib/arm64-v8a/libdobby.a
+          DOBBY_LIB=$(find . -name "*dobby*.a" | head -n 1)
+          echo "Found Dobby static lib: $DOBBY_LIB"
+          cp "$DOBBY_LIB" ../jni/dobby/lib/arm64-v8a/libdobby.a
           cp ../dobby_src/include/dobby.h ../jni/dobby/include/dobby.h
 
       - name: Build libmod.so
